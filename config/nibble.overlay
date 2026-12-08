@@ -1,7 +1,10 @@
-&oled {
-    segment-remap;
-    com-invdir;
+&pro_micro_i2c {
+    ssd1306@3c {
+        /delete-property/ segment-remap;
+        /delete-property/ com-invdir;
+    };
 };
+
 / {
     leds {
         compatible = "gpio-leds";
