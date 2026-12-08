@@ -1,40 +1,5 @@
-#include <dt-bindings/led/led.h>
-
-/* Cấu hình chân SPI3 cho 10 đèn LED gầm WS2812B (chân D1 / P0.06) */
-&pinctrl {
-    spi3_default: spi3_default {
-        group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
-        };
-    };
-    spi3_sleep: spi3_sleep {
-        group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
-            low-power-enable;
-        };
-    };
-};
-
-&spi3 {
-    compatible = "nordic,nrf-spim";
-    status = "okay";
-    pinctrl-0 = <&spi3_default>;
-    pinctrl-1 = <&spi3_sleep>;
-    pinctrl-names = "default", "sleep";
-
-    led_strip: ws2812@0 {
-        compatible = "worldsemi,ws2812-spi";
-        reg = <0>;
-        spi-max-frequency = <4000000>;
-        chain-length = <10>;
-        spi-one-frame = <0x70>;
-        spi-zero-frame = <0x40>;
-        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-    };
-};
-
-/* Bật màn hình OLED 0.91" (I2C0 - chân D2/SDA và D3/SCL) */
-&i2c0 {
+/* Bật màn hình OLED 0.91" trên cổng I2C của Pro Micro */
+&pro_micro_i2c {
     status = "okay";
     oled: ssd1306@3c {
         compatible = "solomon,ssd1306fb";
@@ -52,8 +17,8 @@
     };
 };
 
-/* Bật nút xoay Rotary Encoder */
-&encoder_1 {
+/* Bật nút xoay Rotary Encoder (đúng tên node của shield Nibble) */
+&left_encoder {
     status = "okay";
 };
 
@@ -71,7 +36,6 @@
 
     chosen {
         zephyr,display = &oled;
-        zmk,underglow = &led_strip;
         zmk,caps-lock-indicator = &big_led_red;
     };
 };
