@@ -1,3 +1,7 @@
+&oled {
+    segment-remap;
+    com-invdir;
+};
 / {
     leds {
         compatible = "gpio-leds";
