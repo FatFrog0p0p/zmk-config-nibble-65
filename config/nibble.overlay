@@ -1,7 +1,18 @@
 &pro_micro_i2c {
-    ssd1306@3c {
-        /delete-property/ segment-remap;
-        /delete-property/ com-invdir;
+    status = "okay";
+    oled: ssd1306@3c {
+        compatible = "solomon,ssd1306fb";
+        reg = <0x3c>;
+        width = <128>;
+        height = <32>;
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <31>;
+        segment-remap;
+        com-invdir;
+        com-sequential;
+        prechargep = <0x22>;
     };
 };
 
@@ -9,7 +20,7 @@
     leds {
         compatible = "gpio-leds";
         big_led_red: led_0 {
-            gpios = <&pro_micro 0 GPIO_ACTIVE_HIGH>;
+            gpios = <&pro_micro 1 GPIO_ACTIVE_HIGH>;
         };
         big_led_green: led_1 {
             gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>;
@@ -17,6 +28,7 @@
     };
 
     chosen {
+        zephyr,display = &oled;
         zmk,caps-lock-indicator = &big_led_red;
     };
 };
