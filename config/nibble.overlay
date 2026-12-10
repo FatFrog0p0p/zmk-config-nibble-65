@@ -29,6 +29,7 @@
 
     chosen {
         zephyr,display = &oled;
-        zmk,caps-lock-indicator = &big_led_red;
+        zmk,caps-lock-indicator = &big_led_green;
     };
 };
+
