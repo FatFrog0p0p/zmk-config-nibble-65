@@ -20,9 +20,6 @@
     leds {
         compatible = "gpio-leds";
         big_led_red: led_0 {
-            gpios = <&pro_micro 1 GPIO_ACTIVE_HIGH>;
-        };
-        big_led_green: led_1 {
             gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>;
         };
     };
