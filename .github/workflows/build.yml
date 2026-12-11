@@ -1,8 +1,10 @@
-include:
-  - board: nice_nano_v2
-    shield: nibble
-    artifact-name: Nibble65
-  - board: nice_nano_v2
-    shield: nibble
-    artifact-name: Nibble65-Isolated-Blue
-    cmake-args: -DCONFIG_NIBBLE_BIG_LED_BLUE=y
+name: Build Nibble 65 firmware
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
